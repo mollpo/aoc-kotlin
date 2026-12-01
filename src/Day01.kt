@@ -1,21 +1,19 @@
 fun main() {
     fun part1(input: List<String>): Int {
-        return input.size
+        val counts = input.groupingBy{it}.eachCount().entries.sortedByDescending {  it.value }
+        println(counts)
+        val mostCommon = counts.take(3)
+        return mostCommon[0].key.toInt() * mostCommon[1].key.toInt() * mostCommon [2].key.toInt()
     }
 
     fun part2(input: List<String>): Int {
-        return input.size
+        val counts = input.groupingBy{it}.eachCount().entries.sortedBy{ it.value }
+        println(counts)
+        val leastCommon = counts.take(3)
+        return leastCommon[0].key.toInt() * leastCommon[1].key.toInt() * leastCommon [2].key.toInt()
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
+    val input = readInput("day1")
     part1(input).println()
     part2(input).println()
 }
