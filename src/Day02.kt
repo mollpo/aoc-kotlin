@@ -1,21 +1,37 @@
+import kotlin.math.abs
+
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    val order = listOf('r', 'o', 'y', 'g', 'b', 'v')
+    val weights = mapOf('r' to 6, 'v' to 5, 'b' to 4, 'g' to 3, 'y' to 2, 'o' to 1)
+
+    fun part1(input: String): Int {
+        var currentPosition = 'r'
+        var way = 0
+
+        for (nextPosition in input) {
+            val indexCurrentPosition = order.indexOf(currentPosition)
+            val indexNextPosition = order.indexOf(nextPosition)
+
+            val calculatedWay = if (indexNextPosition > indexCurrentPosition) {
+                indexNextPosition - indexCurrentPosition
+            } else {
+                abs(order.indexOf(currentPosition) - 6) + order.indexOf(nextPosition)
+            }
+
+            way += calculatedWay
+            currentPosition = nextPosition
+        }
+        return way
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
+    fun part2(input: String): String {
+        return input.toList()
+            .sortedByDescending { weights.getValue(it) }
+            .joinToString("")
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
-    part1(input).println()
-    part2(input).println()
+    val input = readInput("day02")
+    
+    part1(input.first()).println()
+    part1(part2(input.first())).println()
 }
